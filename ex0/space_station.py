@@ -32,7 +32,7 @@ def main() -> None:
     print(f"Power: {valid_ship.power_level}%")
     print(f"Oxygen: {valid_ship.oxygen_level}%")
     status = (
-        'Operational' if valid_ship.is_operational
+        'Operational' if valid_ship.is_operational == True
         else 'Non-operational'
     )
     print(f"Status: {status}")
@@ -48,6 +48,7 @@ def main() -> None:
             last_maintenance=datetime.now()
         )
         print(invalid_ship.crew_size)
+
     except ValidationError as e:
         print(e.errors()[0]["msg"])
 
