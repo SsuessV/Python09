@@ -37,7 +37,8 @@ def main() -> None:
     )
     print(f"Status: {status}")
     print("\n========================================")
-    print("Expected validation error:")
+    print("Unexpected validation error:")
+
     try:
         invalid_ship = SpaceStation(
             station_id="ISS001",
@@ -51,7 +52,6 @@ def main() -> None:
 
     except ValidationError as e:
         print(e.errors()[0]["msg"])
-
 
 if __name__ == '__main__':
     main()
