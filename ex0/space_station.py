@@ -48,6 +48,7 @@ def main() -> None:
             oxygen_level=92.3,
             last_maintenance=datetime.now()
         )
+        print(invalid_ship.crew_size)
 
     except ValidationError as e:
         print(e.errors()[0]["msg"])
