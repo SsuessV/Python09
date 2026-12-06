@@ -26,7 +26,7 @@ class AlienContact(BaseModel):
         if not self.contact_id.startswith("AC"):
             raise ValueError("Contact ID must start with AC")
 
-        if self.contact_type == ContactType.PHYSICAL and self.is_verified:
+        if self.contact_type == ContactType.PHYSICAL and not self.is_verified:
             raise ValueError("Physical contact reports must be verified")
 
         if (

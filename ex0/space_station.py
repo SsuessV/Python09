@@ -32,12 +32,12 @@ def main() -> None:
     print(f"Power: {valid_ship.power_level}%")
     print(f"Oxygen: {valid_ship.oxygen_level}%")
     status = (
-        'Operational' if valid_ship.is_operational == True
+        'Operational' if valid_ship.is_operational
         else 'Non-operational'
     )
     print(f"Status: {status}")
     print("\n========================================")
-    print("Unexpected validation error:")
+    print("Expected validation error:")
 
     try:
         invalid_ship = SpaceStation(
@@ -48,10 +48,10 @@ def main() -> None:
             oxygen_level=92.3,
             last_maintenance=datetime.now()
         )
-        print(invalid_ship.crew_size)
 
     except ValidationError as e:
         print(e.errors()[0]["msg"])
+
 
 if __name__ == '__main__':
     main()
